@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>OpenGlass 3D AI</title>
+    
+    <!-- 1. 💡 手机端监控神器：更换为国内字节跳动 CDN -->
+    <script src="https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/vConsole/3.9.1/vconsole.min.js"></script>
+    <script>
+      window.vConsole = new window.VConsole();
+      console.log(">>> [系统] 手机控制台已启动...");
+    </script>
+
+    <!-- 2. 3D 渲染引擎：将 googleapis 更换为更稳定的 cdnjs 镜像 -->
+    <!-- 如果不需要 3D 模型显示，甚至可以暂时删掉这一行 -->
+    <script type="module" src="https://cdnjs.cloudflare.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    <!-- 或者使用静态资源库镜像： -->
+    <!-- <script type="module" src="https://lib.baomitu.com/model-viewer/3.5.0/model-viewer.min.js"></script> -->
+
+    <!-- 3. 强力清除旧缓存脚本 -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for(let registration of registrations) { registration.unregister(); }
+        });
+      }
+    </script>
+
+    <style id="expo-reset">
+      html, body { height: 100%; margin: 0; background-color: #000; overflow: hidden; }
+      #root { display: flex; height: 100%; flex: 1; }
+    </style>
+    <link rel="shortcut icon" href="/openglass-web/favicon.ico" />
+  </head>
+
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
